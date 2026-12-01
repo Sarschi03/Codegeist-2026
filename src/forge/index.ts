@@ -54,6 +54,10 @@ resolver.define("jira.fields", ({ context, payload }) => {
   identity(context);
   return atlassian.issueFields(payload.project, payload.typeId);
 });
+resolver.define("jira.projects", ({ context }) => {
+  identity(context);
+  return atlassian.projects();
+});
 resolver.define("jira.types", ({ context, payload }) => {
   identity(context);
   return atlassian.issueTypes(payload.project);

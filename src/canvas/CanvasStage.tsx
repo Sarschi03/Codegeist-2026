@@ -47,6 +47,7 @@ export function CanvasStage({
   theme,
   setAPI,
   onScene,
+  onViewport,
   onSelection,
   onImage,
   onRegion,
@@ -57,6 +58,7 @@ export function CanvasStage({
   scene: Scene;
   theme: Theme;
   setAPI: (api: ExcalidrawImperativeAPI) => void;
+  onViewport: (viewport: NonNullable<Scene["viewport"]>) => void;
   onScene: (elements: Scene["elements"], files: Scene["files"]) => void;
   onSelection: (ids: string[]) => void;
   onImage: (file: File) => void;
@@ -70,7 +72,8 @@ export function CanvasStage({
   const [api, apiState] = useState<ExcalidrawImperativeAPI | null>(null);
   const [tool, setTool] = useState("selection");
   const [region, setRegion] = useState<Region | null>(null);
-  const fitted = useRef(false);
+  const fitted = useRef(Boolean(scene.viewport));
+  const viewportSignature = useRef("");
   const start = useRef<{ x: number; y: number } | null>(null);
   const last = useRef({
     elements: scene.elements
@@ -91,8 +94,18 @@ export function CanvasStage({
   const initial = useRef<ExcalidrawInitialDataState>({
     elements: scene.elements as unknown as ExcalidrawElement[],
     files: scene.files as unknown as BinaryFiles,
-    appState: { viewBackgroundColor: "transparent", gridModeEnabled: false },
-    scrollToContent: true,
+    appState: {
+      viewBackgroundColor: "transparent",
+      gridModeEnabled: false,
+      ...(scene.viewport
+        ? {
+            scrollX: scene.viewport.scrollX,
+            scrollY: scene.viewport.scrollY,
+            zoom: { value: scene.viewport.zoom } as never,
+          }
+        : {}),
+    },
+    scrollToContent: !scene.viewport,
   });
   useEffect(() => {
     const paste = (event: ClipboardEvent) => {
@@ -174,6 +187,16 @@ export function CanvasStage({
           }
           setTool(state.activeTool.type);
           if (state.isLoading) return;
+          const viewport = {
+            scrollX: state.scrollX,
+            scrollY: state.scrollY,
+            zoom: state.zoom.value,
+          };
+          const key = JSON.stringify(viewport);
+          if (viewportSignature.current !== key) {
+            viewportSignature.current = key;
+            onViewport(viewport);
+          }
           if (!fitted.current && api && elements.length) {
             fitted.current = true;
             requestAnimationFrame(() =>

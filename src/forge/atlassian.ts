@@ -665,3 +665,22 @@ export async function createIssue(
     };
   }
 }
+
+export async function projects() {
+  const result = await read(
+    await api
+      .asUser()
+      .requestJira(
+        route`/rest/api/3/project/search?maxResults=50&action=create`,
+        { headers },
+      ),
+    "Jira",
+  );
+  return z
+    .object({
+      values: z.array(
+        z.object({ id: z.string(), key: projectKey, name: z.string() }),
+      ),
+    })
+    .parse(result).values;
+}

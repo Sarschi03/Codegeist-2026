@@ -63,6 +63,13 @@ export const draftSchema = z.object({
   priority: z.string().max(80),
 });
 export const sceneSchema = z.object({
+  viewport: z
+    .object({
+      scrollX: z.number(),
+      scrollY: z.number(),
+      zoom: z.number().min(0.1).max(30),
+    })
+    .optional(),
   elements: z
     .array(
       z

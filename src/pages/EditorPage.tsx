@@ -1136,6 +1136,9 @@ export function EditorPage({
             api.current = editor;
             setEditorReady(true);
           }}
+          onViewport={(viewport) =>
+            setScene((before) => ({ ...before, viewport }))
+          }
           onSelection={setSelected}
           onScene={(elements, files) =>
             setScene((before) => ({ ...before, elements, files }))

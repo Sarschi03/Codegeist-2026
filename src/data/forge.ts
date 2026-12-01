@@ -82,6 +82,7 @@ export const forgeContext: ContextProvider = {
   refresh: (product, id) => invoke("context.refresh", { product, id }),
   graphLinks: (id) => invoke("context.graph-links", { id }),
   issueFields: (project, typeId) => invoke("jira.fields", { project, typeId }),
+  projects: () => invoke("jira.projects"),
   issueTypes: (project) => invoke("jira.types", { project }),
   issueReceipts: (workspaceId) => invoke("jira.receipts", { workspaceId }),
   createIssue: (input) => invoke("jira.create", input),

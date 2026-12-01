@@ -1,6 +1,7 @@
 import { useState } from "react";
 import type { ContextProvider, IssueFields, Mode } from "../data/services";
 import type { JiraCreation, TaskDraft } from "../shared/model";
+import { rankSources, type Match } from "../shared/intelligence";
 import { Modal } from "./Modal";
 export function DraftDialog({
   draft,
@@ -27,6 +28,11 @@ export function DraftDialog({
   screenshotAvailable?: boolean;
   prepare: () => Promise<{ workspaceId: string; revision: number }>;
 }) {
+  const [projects, setProjects] = useState<
+    { id: string; key: string; name: string }[]
+  >([]);
+  const [duplicates, setDuplicates] = useState<Match[]>([]);
+  const [checked, setChecked] = useState(false);
   const [confirmDiscard, setConfirmDiscard] = useState(false);
   const [attach, setAttach] = useState(false);
   const [project, setProject] = useState("");
@@ -52,6 +58,7 @@ export function DraftDialog({
   async function selectType(id: string) {
     setTypeId("");
     setConfirm(false);
+    setChecked(false);
     if (context.issueFields) {
       const fields = await context.issueFields(project, id);
       setTypes((previous) =>
@@ -81,6 +88,7 @@ export function DraftDialog({
             maxLength={120}
             onChange={(event) => {
               setConfirm(false);
+              setChecked(false);
               update({ ...draft, title: event.target.value });
             }}
           />
@@ -94,6 +102,7 @@ export function DraftDialog({
             maxLength={8000}
             onChange={(event) => {
               setConfirm(false);
+              setChecked(false);
               update({ ...draft, description: event.target.value });
             }}
           />
@@ -107,6 +116,7 @@ export function DraftDialog({
             maxLength={2500}
             onChange={(event) => {
               setConfirm(false);
+              setChecked(false);
               update({ ...draft, criteria: event.target.value });
             }}
           />
@@ -120,6 +130,7 @@ export function DraftDialog({
             maxLength={1500}
             onChange={(event) => {
               setConfirm(false);
+              setChecked(false);
               update({ ...draft, missing: event.target.value });
             }}
           />
@@ -164,12 +175,14 @@ export function DraftDialog({
                 Jira project key
                 <input
                   disabled={busy}
+                  list="jira-project-options"
                   value={project}
                   onChange={(event) => {
                     setProject(event.target.value.trim().toUpperCase());
                     setTypes([]);
                     setTypeId("");
                     setConfirm(false);
+                    setChecked(false);
                   }}
                 />
               </label>
@@ -181,6 +194,7 @@ export function DraftDialog({
                     const list = await context.issueTypes(project);
                     setTypes(list);
                     setConfirm(false);
+                    setChecked(false);
                     if (!list.length)
                       throw new Error(
                         "No supported issue types were found for that Jira project.",
@@ -196,6 +210,24 @@ export function DraftDialog({
                 Load issue types
               </button>
             </div>
+            <datalist id="jira-project-options">
+              {projects.map((item) => (
+                <option key={item.id} value={item.key}>
+                  {item.name}
+                </option>
+              ))}
+            </datalist>
+            {context.projects && (
+              <button
+                className="button"
+                disabled={busy}
+                onClick={() =>
+                  void run(async () => setProjects(await context.projects!()))
+                }
+              >
+                Load accessible projects
+              </button>
+            )}
             {types.length > 0 && (
               <label>
                 Issue type
@@ -233,6 +265,7 @@ export function DraftDialog({
                 onChange={(event) => {
                   setAttach(event.target.checked);
                   setConfirm(false);
+                  setChecked(false);
                 }}
                 style={{ width: "auto" }}
               />{" "}
@@ -244,6 +277,18 @@ export function DraftDialog({
           <p className="warning" role="alert">
             {error}
           </p>
+        )}
+        {duplicates.length > 0 && (
+          <div>
+            <strong>Possible existing work</strong>
+            {duplicates.map(({ source, why }) => (
+              <p key={source.id}>
+                {source.id} · {source.title}
+                <br />
+                {why}
+              </p>
+            ))}
+          </div>
         )}
         {confirm && (
           <p className="warning">
@@ -279,6 +324,26 @@ export function DraftDialog({
                 !draft.description.trim()
               }
               onClick={() => {
+                if (!checked) {
+                  void run(async () => {
+                    const result = await context.search(
+                      (draft.title + " " + draft.description).slice(0, 1200),
+                    );
+                    setDuplicates(
+                      rankSources(
+                        draft.title + " " + draft.description,
+                        result.sources,
+                      )
+                        .filter((item) => item.source.product === "Jira")
+                        .slice(0, 4),
+                    );
+                    if (result.warnings.length)
+                      throw new Error(result.warnings.join(" "));
+                    setChecked(true);
+                    setConfirm(true);
+                  });
+                  return;
+                }
                 if (!confirm) {
                   setConfirm(true);
                   return;

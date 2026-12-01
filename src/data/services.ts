@@ -8,6 +8,7 @@ export interface ContextProvider {
   search(text: string): Promise<{ sources: Source[]; warnings: string[] }>;
   refresh(product: Source["product"], id: string): Promise<Source>;
   graphLinks?(id: string): Promise<Source[]>;
+  projects?(): Promise<{ id: string; key: string; name: string }[]>;
   issueFields?(project: string, typeId: string): Promise<string[]>;
   issueTypes(project: string): Promise<IssueFields[]>;
   createIssue(input: {
