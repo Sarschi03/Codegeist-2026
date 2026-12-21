@@ -37,10 +37,7 @@
   margin-left: auto;
   flex-shrink: 0;
 }
-.editor-breadcrumb {
-  border-left: 1px solid var(--line);
-  padding-left: 14px;
-}
+
 .editor-breadcrumb button {
   background: transparent;
   border: 0;
@@ -113,17 +110,20 @@
   height: 100%;
   min-width: 0;
   min-height: 0;
-  background:
-    radial-gradient(var(--dot) 1px, transparent 1px) 0 0 / 17px 17px,
-    var(--board);
+  background: var(--board);
   isolation: isolate;
 }
 .canvas-stage > .excalidraw {
   height: 100%;
   background: transparent;
-  --color-primary: #7753d9;
-  --color-primary-darker: #6644c6;
-  --color-primary-light: #eee7ff;
+  --color-primary: var(--accent);
+  --color-primary-darker: var(--accent-ink);
+  --color-primary-light: var(--accent-soft);
+  --color-primary-lightest: var(--accent-soft);
+  --color-primary-contrast-offset: var(--accent);
+  --color-surface-primary-container: var(--accent-soft);
+  --color-on-primary-container: var(--text);
+  --color-selection: var(--accent);
   --border-radius-lg: 9px;
 }
 .canvas-stage .excalidraw .App-toolbar,
@@ -183,8 +183,8 @@
 }
 .region-outline {
   position: absolute;
-  border: 2px dashed #8258eb;
-  background: #8258eb22;
+  border: 2px dashed #585858;
+  background: #58585822;
 }
 .inspector {
   display: flex;
@@ -497,7 +497,6 @@
     padding-left: 7px;
     gap: 3px;
   }
-  .editor-breadcrumb button,
   .editor-breadcrumb svg,
   .header-end .save-status span,
   .selection-extra {
@@ -513,14 +512,13 @@
     position: absolute;
     inset: 0 0 0 auto;
     width: min(80%, 300px);
-    box-shadow: -5px 0 20px #211e3726;
+    box-shadow: -5px 0 20px #1e1e1e26;
   }
   .canvas-rail {
     left: 7px;
   }
 }
 @media (max-width: 460px) {
-  .header-end > .mode,
   .export-button span,
   .canvas-label {
     display: none;

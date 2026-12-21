@@ -3,22 +3,22 @@
 
 :root {
   font-family: "Inter Variable", Inter, system-ui, sans-serif;
-  color: #231d35;
-  background: #f9f8fc;
+  color: #1d1d1d;
+  background: #ffffff;
   font-synthesis: none;
-  --text: #231d35;
-  --muted: #625b72;
-  --faint: #777084;
-  --accent: #6946c8;
-  --accent-ink: #5937b2;
-  --accent-soft: #eee8fb;
-  --brand-bg: #7350d6;
-  --line: #e6e1ed;
+  --text: #1d1d1d;
+  --muted: #5b5b5b;
+  --faint: #707070;
+  --accent: #242424;
+  --accent-ink: #181818;
+  --accent-soft: #f4f4f4;
+  --brand-bg: #222222;
+  --line: #e9e9e9;
   --surface: #fff;
-  --background: #f9f8fc;
-  --board: #f5f3fa;
-  --dot: #dcd5eb;
-  --shadow: 0 3px 10px #2c16480b;
+  --background: #ffffff;
+  --board: #ffffff;
+  --dot: #d5d5d5;
+  --shadow: 0 3px 10px #1616160b;
   --green: #177854;
   --green-bg: #eaf6ef;
   --warning: #8a5005;
@@ -29,21 +29,21 @@
 }
 [data-theme="dark"] {
   color-scheme: dark;
-  color: #f0ebf8;
-  background: #171520;
-  --text: #f0ebf8;
-  --muted: #b6aeca;
-  --faint: #a69db7;
-  --accent: #a787fa;
-  --accent-ink: #c7b6ff;
-  --accent-soft: #33254a;
-  --brand-bg: #7951d8;
-  --line: #393149;
-  --surface: #211c2d;
-  --background: #171520;
-  --board: #1c1727;
-  --dot: #3c3150;
-  --shadow: 0 3px 10px #100d19a0;
+  color: #ebebeb;
+  background: #151515;
+  --text: #ebebeb;
+  --muted: #aeaeae;
+  --faint: #9d9d9d;
+  --accent: #878787;
+  --accent-ink: #b6b6b6;
+  --accent-soft: #252525;
+  --brand-bg: #494949;
+  --line: #313131;
+  --surface: #1c1c1c;
+  --background: #151515;
+  --board: #171717;
+  --dot: #313131;
+  --shadow: 0 3px 10px #0d0d0da0;
   --green: #8bdbbb;
   --green-bg: #22382e;
   --warning: #ffcf7d;
@@ -128,10 +128,10 @@ svg {
   border-color: transparent;
 }
 .button.primary:not(:disabled):hover {
-  background: #5e3bbd;
+  background: #404040;
   color: #fff;
 }
-.button.violet {
+.button.subtle {
   border-color: transparent;
   background: var(--accent-soft);
   color: var(--accent-ink);
@@ -159,47 +159,6 @@ svg {
 .icon-button.selected {
   color: var(--accent-ink);
   background: var(--accent-soft);
-}
-.brand {
-  display: inline-flex;
-  align-items: center;
-  gap: 9px;
-  border: 0;
-  padding: 0;
-  background: transparent;
-  color: var(--text);
-  font-size: 1.32rem;
-  font-weight: 780;
-  letter-spacing: -0.055em;
-}
-.brand span {
-  width: 31px;
-  height: 31px;
-  border-radius: 9px;
-  display: grid;
-  place-items: center;
-  background: var(--brand-bg);
-  color: white;
-}
-.mode {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  background: var(--green-bg);
-  color: var(--green);
-  padding: 5px 8px;
-  border-radius: 999px;
-  font-size: 0.82rem;
-  font-weight: 620;
-  width: max-content;
-  white-space: nowrap;
-}
-.mode i {
-  width: 6px;
-  height: 6px;
-  border-radius: 100%;
-  background: currentColor;
-  flex-shrink: 0;
 }
 .search-input {
   display: flex;
@@ -252,10 +211,10 @@ dialog {
   color: var(--text);
   background: var(--surface);
   max-height: 92dvh;
-  box-shadow: 0 14px 65px #20143934;
+  box-shadow: 0 14px 65px #14141434;
 }
 dialog::backdrop {
-  background: #22193470;
+  background: #19191970;
 }
 .dialog-body {
   padding: 20px;
@@ -362,7 +321,7 @@ dialog::backdrop {
   bottom: 22px;
   left: 50%;
   transform: translateX(-50%);
-  box-shadow: 0 7px 30px #25194632;
+  box-shadow: 0 7px 30px #19191932;
   border: 1px solid var(--line);
   border-radius: 9px;
   padding: 12px 16px;

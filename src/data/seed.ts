@@ -69,7 +69,7 @@ const arrow = (
     [0, 0],
     [28, 0],
   ],
-  strokeColor: "#9483bf",
+  strokeColor: "#838383",
   roughness: 0,
   start: { id: start },
   end: { id: end },
@@ -78,18 +78,18 @@ export function makeScene(template: Template, demo = false): Scene {
   const scene = emptyScene();
   if (demo) {
     const elements: Skeleton[] = [
-      label("eyebrow", 24, 7, "PRODUCT / PAYMENTS", 13, "#7965bb"),
-      label("heading", 24, 30, "Checkout, simplified", 33, "#25203d"),
+      label("eyebrow", 24, 7, "PRODUCT / PAYMENTS", 13, "#656565"),
+      label("heading", 24, 30, "Checkout, simplified", 33, "#202020"),
       label(
         "subheading",
         24,
         80,
         "Review the current experience and map a clearer path to payment.",
         14,
-        "#615a73",
+        "#5a5a5a",
       ),
-      label("shot-label", 24, 138, "CURRENT EXPERIENCE", 12, "#65578c"),
-      label("flow-label", 568, 138, "PROPOSED FLOW", 12, "#65578c"),
+      label("shot-label", 24, 138, "CURRENT EXPERIENCE", 12, "#575757"),
+      label("flow-label", 568, 138, "PROPOSED FLOW", 12, "#575757"),
       {
         id: "shot",
         type: "image",
@@ -100,10 +100,10 @@ export function makeScene(template: Template, demo = false): Scene {
         fileId: checkoutImageId as BinaryFileData["id"],
         status: "saved",
       },
-      rect("cart", 568, 183, 95, 72, "#cec2ec", "#ede7fa"),
-      label("cart-text", 594, 208, "Cart", 17, "#392a64"),
-      rect("pay", 697, 183, 108, 72, "#c0b0e8", "#e7ddfb"),
-      label("pay-text", 714, 208, "Payment", 16, "#392a64"),
+      rect("cart", 568, 183, 95, 72, "#c2c2c2", "#e7e7e7"),
+      label("cart-text", 594, 208, "Cart", 17, "#2a2a2a"),
+      rect("pay", 697, 183, 108, 72, "#b0b0b0", "#dddddd"),
+      label("pay-text", 714, 208, "Payment", 16, "#2a2a2a"),
       rect("confirm", 839, 183, 121, 72, "#bcddcf", "#e7f6ed"),
       label("confirm-text", 851, 208, "Confirmation", 15, "#225f4b"),
       arrow("cart-pay", 666, 219, "cart", "pay"),
@@ -117,16 +117,16 @@ export function makeScene(template: Template, demo = false): Scene {
         16,
         "#654a24",
       ),
-      label("work-label", 568, 412, "LINKED WORK", 12, "#65578c"),
-      rect("jira", 568, 438, 392, 70, "#dcd2ed", "#ffffff"),
-      label("jira-key", 585, 448, "JIRA  /  PAY-156  ·  To do", 11, "#7256bc"),
+      label("work-label", 568, 412, "LINKED WORK", 12, "#575757"),
+      rect("jira", 568, 438, 392, 70, "#d2d2d2", "#ffffff"),
+      label("jira-key", 585, 448, "JIRA  /  PAY-156  ·  To do", 11, "#565656"),
       label(
         "jira-title",
         585,
         472,
         "Improve mobile payment button",
         15,
-        "#25203d",
+        "#202020",
       ),
     ];
     const pins = [
@@ -152,7 +152,7 @@ export function makeScene(template: Template, demo = false): Scene {
     for (const [i, pin] of pins.entries()) {
       const elementId = "pin-" + (i + 1);
       elements.push({
-        ...rect(elementId, pin.x, pin.y, 29, 29, "#fff", "#7655d5"),
+        ...rect(elementId, pin.x, pin.y, 29, 29, "#fff", "#555555"),
         type: "ellipse",
         label: {
           text: String(i + 1),
@@ -189,16 +189,16 @@ export function makeScene(template: Template, demo = false): Scene {
       "User flow": ["Entry point", "Action", "Outcome"],
     };
     const elements: Skeleton[] = [
-      label("title", 40, 35, template, 31, "#392a64"),
+      label("title", 40, 35, template, 31, "#2a2a2a"),
     ];
     steps[template].forEach((step, i) => {
       elements.push({
-        ...rect("step-" + i, 40 + i * 224, 108, 176, 96, "#bba9e9", "#f0eafa"),
+        ...rect("step-" + i, 40 + i * 224, 108, 176, 96, "#a9a9a9", "#eaeaea"),
         label: {
           text: step,
           fontSize: 17,
           fontFamily: 2,
-          strokeColor: "#392a64",
+          strokeColor: "#2a2a2a",
         },
       });
       if (i)

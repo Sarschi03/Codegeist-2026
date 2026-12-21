@@ -1,6 +1,5 @@
 import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { EditorBoundary } from "./components/EditorBoundary";
-import { Route } from "lucide-react";
 import { loadServices } from "./data/services";
 import { db } from "./data/repository";
 import {
@@ -29,8 +28,7 @@ function copyDrafts(scene: Workspace["scene"]): Workspace["scene"] {
 }
 const loading = (
   <div className="loading">
-    <Route size={24} />
-    <span>Opening Trace…</span>
+    <span>Loading...</span>
   </div>
 );
 
@@ -62,30 +60,15 @@ export function App() {
       setStartupError("");
       const next = await loadServices();
       const list = await next.repository.list();
-      if (
-        next.mode !== "Atlassian" &&
-        !list.length &&
-        !localStorage.getItem("trace-seeded-" + next.mode)
-      ) {
-        const { newWorkspace } = await import("./data/seed");
-        const sample = await next.repository.save(
-          newWorkspace("Checkout redesign", "Design review", true),
-          null,
-        );
-        localStorage.setItem("trace-seeded-" + next.mode, "1");
-        setActive(sample);
-        setBoards(await next.repository.list());
-      } else {
-        setBoards(list);
-        const target = new URLSearchParams(location.hash.slice(1)).get("board");
-        if (target) {
-          const workspace = await next.repository.get(target);
-          if (workspace) {
-            setActive(workspace);
-            if (next.mode !== "Atlassian") {
-              const draft = await db.recovery.get(target);
-              if (draft) setRecovery(draft);
-            }
+      setBoards(list);
+      const target = new URLSearchParams(location.hash.slice(1)).get("board");
+      if (target) {
+        const workspace = await next.repository.get(target);
+        if (workspace) {
+          setActive(workspace);
+          if (next.mode !== "Atlassian") {
+            const draft = await db.recovery.get(target);
+            if (draft) setRecovery(draft);
           }
         }
       }
@@ -246,7 +229,6 @@ export function App() {
   if (startupError)
     return (
       <div className="loading">
-        <Route size={25} />
         <p>{startupError}</p>
         <button className="button" onClick={() => void init()}>
           Retry
@@ -278,7 +260,6 @@ export function App() {
       ) : (
         <WorkspacePage
           boards={boards}
-          mode={services.mode}
           open={(id) => void open(id)}
           create={create}
           edit={edit}

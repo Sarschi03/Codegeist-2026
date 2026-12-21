@@ -16,7 +16,7 @@ export default defineConfig({
     command:
       "npm run dev -- --port " +
       port +
-      " --strictPort" +
+      " --strictPort --bypass-lock" +
       (forgeMock ? " --mode forge" : ""),
     url: baseURL,
     reuseExistingServer: false,

@@ -16,7 +16,7 @@ npm run dev
 
 The project on this computer is configured for a local Convex development deployment under the `sara-karakas1/trace-codegeist-2026` account project. If Convex is stopped, start it in a second terminal with `npx convex dev`. Open the localhost URL printed by Vite.
 
-On a fresh checkout, Trace starts in IndexedDB **Demo mode**. The first visit opens the fictional Checkout redesign board. Use **Workspaces** to manage boards or start a template. The **Convex demo** badge means workspace records and images are stored in Convex and context search still uses fictional Jira and Confluence data.
+A fresh installation opens an empty dashboard. Use **+** to create a board or choose a template. Standalone mode stores boards in IndexedDB or the configured Convex deployment. Standalone context results use fictional Jira and Confluence data.
 
 ### Configure another Convex development deployment
 

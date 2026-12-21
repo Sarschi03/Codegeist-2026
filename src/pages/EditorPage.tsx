@@ -30,7 +30,6 @@ import {
   Sun,
   Undo2,
 } from "lucide-react";
-import { Brand, ModeBadge } from "../components/Brand";
 import { CommandPalette, type CommandItem } from "../components/CommandPalette";
 import { DraftDialog } from "../components/DraftDialog";
 import { IconButton } from "../components/IconButton";
@@ -456,7 +455,7 @@ export function EditorPage({
         y: mark.y - 12,
         width: 30,
         height: 30,
-        backgroundColor: "#7655d5",
+        backgroundColor: "#555555",
         strokeColor: "#fff",
         fillStyle: "solid",
         roughness: 0,
@@ -477,7 +476,7 @@ export function EditorPage({
       items.unshift({
         type: "rectangle",
         ...annotation.region,
-        strokeColor: "#815cef",
+        strokeColor: "#5c5c5c",
         strokeStyle: "dashed",
         strokeWidth: 2,
         roughness: 0,
@@ -701,7 +700,7 @@ export function EditorPage({
           [0, 0],
           [endX - x, deltaY],
         ],
-        strokeColor: "#8a70cb",
+        strokeColor: "#707070",
         roughness: 0,
       });
       links.push({ arrowId, from: element.id, to: id });
@@ -916,7 +915,7 @@ export function EditorPage({
       const options = {
         elements,
         files,
-        appState: { exportBackground: true, viewBackgroundColor: "#fbfaff" },
+        appState: { exportBackground: true, viewBackgroundColor: "#ffffff" },
       };
       if (format === "SVG image") {
         const svg = await exportToSvg(options);
@@ -983,7 +982,6 @@ export function EditorPage({
   return (
     <div className="editor">
       <header className="editor-header">
-        <Brand onClick={() => void goBack()} />
         <div className="editor-breadcrumb">
           <button onClick={() => void goBack()}>Workspaces</button>
           <ChevronRight size={15} />
@@ -1004,7 +1002,7 @@ export function EditorPage({
           />
         </div>
         <div className="header-end">
-          <ModeBadge mode={mode} />
+          {mode === "Atlassian" && <span>Atlassian</span>}
           <button
             className={
               "save-status " + (status === "Save failed" ? "failed" : "")
@@ -1074,7 +1072,7 @@ export function EditorPage({
             <MessageSquarePlus size={15} /> <span>Annotate</span>
           </button>
           <button
-            className="button compact violet"
+            className="button compact subtle"
             onClick={magnet}
             disabled={busy}
           >

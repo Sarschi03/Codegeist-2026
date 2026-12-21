@@ -5,11 +5,19 @@ test("opens a seeded checkout and finds evidence for an annotation", async ({
   page,
 }, testInfo) => {
   await page.goto("/");
-  await expect(
-    page.getByRole("heading", { name: /^(Inspector|Your boards)$/ }).first(),
-  ).toBeVisible();
-  if (await page.getByRole("heading", { name: "Your boards" }).isVisible())
-    await page.getByRole("button", { name: "Open Checkout redesign" }).click();
+  await expect(page.getByRole("searchbox")).toBeVisible();
+  const sample = await page.evaluate(async () => {
+    const path = "/src/data/seed.ts";
+    const { newWorkspace } = await import(path);
+    return JSON.stringify(
+      newWorkspace("Checkout redesign", "Design review", true),
+    );
+  });
+  await page.locator(".dashboard-sidebar input[type=file]").setInputFiles({
+    name: "checkout.json",
+    mimeType: "application/json",
+    buffer: Buffer.from(sample),
+  });
   await expect(page.getByRole("heading", { name: "Inspector" })).toBeVisible();
   if (process.env.TRACE_CAPTURE === "true") {
     await page.screenshot({ path: testInfo.outputPath("trace-editor.png") });
@@ -45,11 +53,7 @@ test("uploads and annotates an image, saves, reopens and exports", async ({
   page,
 }) => {
   await page.goto("/");
-  await expect(
-    page.getByRole("button", { name: "Trace", exact: true }),
-  ).toBeVisible();
-  if (await page.getByRole("textbox", { name: "Canvas name" }).isVisible())
-    await page.getByRole("button", { name: "Workspaces", exact: true }).click();
+
   await page.getByRole("button", { name: "New workspace" }).click();
   const name = "Mobile QA " + Date.now();
   await page.getByRole("textbox", { name: "Workspace name" }).fill(name);
@@ -144,11 +148,7 @@ test("workspace management supports rename, duplicate, favorite and delete", asy
   page,
 }) => {
   await page.goto("/");
-  await expect(
-    page.getByRole("button", { name: "Trace", exact: true }),
-  ).toBeVisible();
-  if (await page.getByRole("textbox", { name: "Canvas name" }).isVisible())
-    await page.getByRole("button", { name: "Workspaces", exact: true }).click();
+
   await page.getByRole("button", { name: "New workspace" }).click();
   const name = "Planning " + Date.now();
   await page.getByRole("textbox", { name: "Workspace name" }).fill(name);
@@ -163,7 +163,13 @@ test("workspace management supports rename, duplicate, favorite and delete", asy
     has: page.getByRole("button", { name: "Open " + name, exact: true }),
   });
   await card.getByRole("button", { name: "Favorite", exact: true }).click();
-  await page.getByRole("button", { name: "Favorites", exact: true }).click();
+  await expect(
+    card.getByRole("button", { name: "Remove favorite" }),
+  ).toBeVisible();
+  const search = page.getByRole("searchbox");
+  await search.fill("missing-" + name);
+  await expect(card).toHaveCount(0);
+  await search.fill(name);
   await expect(card).toBeVisible();
   await card.getByRole("button", { name: "Rename", exact: true }).click();
   await page
@@ -191,4 +197,23 @@ test("workspace management supports rename, duplicate, favorite and delete", asy
     .getByRole("button", { name: "Delete workspace", exact: true })
     .click();
   await expect(copy).toHaveCount(0);
+});
+
+test("compact dashboard expands on mobile and opens creation from the header", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 375, height: 720 });
+  await page.goto("/");
+  await page.getByRole("button", { name: "Expand sidebar" }).click();
+  await expect(
+    page.getByText("Import workspace", { exact: true }),
+  ).toBeVisible();
+  await page.getByRole("button", { name: "Collapse sidebar" }).click();
+  await expect(page.getByText("Convex demo")).toHaveCount(0);
+  await expect(page.getByRole("button", { name: "Favorites" })).toHaveCount(0);
+  await page
+    .getByRole("banner")
+    .getByRole("button", { name: "New workspace" })
+    .click();
+  await expect(page.getByRole("dialog")).toBeVisible();
 });

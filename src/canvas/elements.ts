@@ -68,8 +68,8 @@ export function makeReference(
       y,
       width: 302,
       height: 77,
-      backgroundColor: "#f3edff",
-      strokeColor: "#ac98dc",
+      backgroundColor: "#ededed",
+      strokeColor: "#989898",
       fillStyle: "solid",
       roundness: { type: 3 },
       strokeWidth: 1,
@@ -81,7 +81,7 @@ export function makeReference(
       x: x + 14,
       y: y + 12,
       text: source.product === "Jira" ? "JIRA / " + source.id : "CONFLUENCE",
-      strokeColor: "#7256bc",
+      strokeColor: "#565656",
       fontSize: 12,
       fontFamily: 2,
       groupIds: [groupId],
@@ -94,7 +94,7 @@ export function makeReference(
         source.title.length > 35
           ? source.title.slice(0, 34) + "…"
           : source.title,
-      strokeColor: "#2e2251",
+      strokeColor: "#222222",
       fontSize: 15,
       fontFamily: 2,
       groupIds: [groupId],
